@@ -1,0 +1,187 @@
+{
+ "AnimalExternalId": "c0c0b7ce-e171-f111-ab0d-001dd80286ff",
+ "AnimalMetadataId": 54222,
+ "AuctionListingId": 10738620,
+ "MarketingDescription": "<p>If you have questions regarding the status of your application or pickup options send an email to&nbsp;<a href=\"mailto:blm_es_inet_adoption@blm.gov\">blm_es_inet_adoption@blm.gov</a>.</p>\n\n<p>Photos and videos were taken on the same day as the height date listed below.</p>\n\n<p>Bruneau is a private facility, event horses are unavailable for viewing by the public until they are shipped to the pick-up facility or adoption event.</p>\n\n<p>This horse is UN-TOUCHED with NO training.&nbsp;&nbsp;</p>\n\n<p>&nbsp;</p>\n\n<p>&nbsp;</p>\n",
+ "Published": true,
+ "StartDate": "2026-11-09T23:00:00",
+ "EndDate": "2026-11-16T23:00:00",
+ "PocName": "blm_id_whb@blm.gov",
+ "PocPhone": null,
+ "AnimalPickupLocationId": null,
+ "IsBulkOverride": false,
+ "Title": "8 YEAR OLD SORREL FEMALE HORSE (0278)",
+ "Height": 15.1,
+ "HeightDate": "10/26/2026",
+ "Necktag": "0278",
+ "Freezemark": "18900278",
+ "Captured": true,
+ "CaptureArea": "Twin Peaks (CA0242) HMA - HMA (CA)",
+ "CaptureDate": "8/5/2022",
+ "BirthLocation": null,
+ "BirthDate": "1/1/2018",
+ "HerdOrigin": "Twin Peaks (CA0242) HMA",
+ "Thumbnail": "/Images/HorseSilhouette.jpg",
+ "Training": "Untrained",
+ "SignalmentKey": "HF1DAAFFE",
+ "CurrentLocation": "BLM (IDF52) Bruneau Wild Horse & Burro Facility",
+ "CurrentLocationFacilityId": "2147be5b-c971-f111-ab0d-001dd8018db3",
+ "CurrentLocationAddress": "28536 JACKS CREEK RD",
+ "CurrentLocationCity": "BRUNEAU",
+ "CurrentLocationState": null,
+ "CurrentLocationZip": "83604-5034",
+ "PickupLocations": [
+  {
+   "AnimalPickupLocationId": 186206,
+   "FreezeMark": null,
+   "FacilityId": "155",
+   "IsPsFacility": false,
+   "FacilityName": "Boise, ID Corral ",
+   "PreventEventUpdates": false,
+   "PickupDateTime": null,
+   "ContactFirstName": null,
+   "ContactLastName": null,
+   "ContactOffice": null,
+   "ContactEmail": null,
+   "ContactPhone": null,
+   "PickupDateInfo": "TBD",
+   "MapX": -116.2339996,
+   "MapY": 43.4848192,
+   "GisMeta": {
+    "attributes": {
+     "WHB_FAC_NM": "Boise, ID Corral ",
+     "STR_ADDR": "12449 SOUTH PLEASANT VALLEY ROAD",
+     "CITY": "Boise",
+     "ST_PRVNCE": "ID",
+     "ZIP_PSTL_CD": "83705"
+    },
+    "geometry": {
+     "x": 43.4848192,
+     "y": -116.2339996
+    }
+   },
+   "Created": null,
+   "CreatedBy": null,
+   "Modified": null,
+   "ModifiedBy": null
+  },
+  {
+   "AnimalPickupLocationId": 186286,
+   "FreezeMark": null,
+   "FacilityId": "7b0eb02e-c971-f111-ab0c-001dd8011bc5",
+   "IsPsFacility": true,
+   "FacilityName": "Elm Creek Maintenance Facility",
+   "PreventEventUpdates": false,
+   "PickupDateTime": null,
+   "ContactFirstName": null,
+   "ContactLastName": null,
+   "ContactOffice": null,
+   "ContactEmail": null,
+   "ContactPhone": null,
+   "PickupDateInfo": null,
+   "MapX": 0.0,
+   "MapY": 0.0,
+   "GisMeta": null,
+   "Created": null,
+   "CreatedBy": null,
+   "Modified": null,
+   "ModifiedBy": null
+  },
+  {
+   "AnimalPickupLocationId": 186424,
+   "FreezeMark": null,
+   "FacilityId": "125",
+   "IsPsFacility": false,
+   "FacilityName": "Monroe, NC ",
+   "PreventEventUpdates": false,
+   "PickupDateTime": null,
+   "ContactFirstName": null,
+   "ContactLastName": null,
+   "ContactOffice": null,
+   "ContactEmail": null,
+   "ContactPhone": null,
+   "PickupDateInfo": "February 11, 2027",
+   "MapX": -80.4744538,
+   "MapY": 34.9797104,
+   "GisMeta": {
+    "attributes": {
+     "WHB_FAC_NM": "Monroe, NC ",
+     "STR_ADDR": "3230 Presson Road",
+     "CITY": "Monroe",
+     "ST_PRVNCE": "NC",
+     "ZIP_PSTL_CD": "28112"
+    },
+    "geometry": {
+     "x": 34.9797104,
+     "y": -80.4744538
+    }
+   },
+   "Created": null,
+   "CreatedBy": null,
+   "Modified": null,
+   "ModifiedBy": null
+  }
+ ],
+ "User": "",
+ "Disposition": "Eligible for Sale",
+ "StrikeCount": 5,
+ "Coggins": "10/28/2026",
+ "Vaccinations": [
+  {
+   "Date": "10/6/2026",
+   "Name": "E. Encephalomyelitis , W. Encephalomyelitis , Rhinopneumonitis, Streptococcus, Tetanus, Influenza, West Nile, Rabies"
+  },
+  {
+   "Date": "1/13/2025",
+   "Name": "E. Encephalomyelitis , W. Encephalomyelitis , Rhinopneumonitis, Streptococcus, Tetanus, Influenza, West Nile"
+  },
+  {
+   "Date": "12/17/2024",
+   "Name": "Rabies"
+  }
+ ],
+ "Treatments": [
+  {
+   "Date": "10/6/2026",
+   "Name": "Deworming (Ivermectin)"
+  },
+  {
+   "Date": "10/6/2026",
+   "Name": "Hoof Care"
+  },
+  {
+   "Date": "1/13/2025",
+   "Name": "Deworming ()"
+  },
+  {
+   "Date": "9/6/2022",
+   "Name": "Deworming (IVEMEC)"
+  }
+ ],
+ "PublicQuestions": [],
+ "PrivateQuestions": null,
+ "AdoptionLimitMet": false,
+ "PurchaseLimitMet": false,
+ "AdoptionLimitMessage": null,
+ "PurchaseLimitMessage": null,
+ "UserAdoptionApproved": false,
+ "UserPurchaseApproved": false,
+ "StartingPrice": "$125.00",
+ "CurrentPrice": null,
+ "BidCount": 0,
+ "ListingType": "Auction",
+ "ListingVoided": false,
+ "UserWon": false,
+ "UserPaid": false,
+ "ListingTypeDescription": "Auction Pending",
+ "SalesDate": "",
+ "AdoptionDate": "",
+ "UserCanPurchase": false,
+ "UserCanAdopt": false,
+ "UserHasHighBid": true,
+ "HasPayment": false,
+ "IsAdmin": false,
+ "CurrentCity": null,
+ "CurrentState": null,
+ "PrivateOfferTo": null
+}

@@ -1,0 +1,44 @@
+[project]
+name = "blm-mustang"
+version = "0.1.0"
+description = "Data analysis projects on the BLM, wild horses and the American West"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "projects/*"]
+
+[tool.uv.sources]
+blm-common = { workspace = true }
+blm-auction = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "blm-common",
+    "blm-auction",
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "ruff>=0.6",
+    "pytest>=8.3",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["docs", "assets", "videos"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "projects"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff.lint.per-file-ignores]
+# Exploratory notebooks: allow compact plotting code
+"*.ipynb" = ["E402", "E501", "E702", "B905"]

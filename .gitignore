@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Large local media & reference material (never committed)
+# ---------------------------------------------------------------------------
+assets/
+docs/
+videos/
+
+# Media anywhere in the repo, not only the folders above
+# video
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.avi
+*.mkv
+*.webm
+# photos / raw images
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.heic
+*.HEIC
+*.png
+*.PNG
+*.gif
+*.tif
+*.tiff
+# audio
+*.mp3
+*.m4a
+*.wav
+# documents & archives
+*.pdf
+*.PDF
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Exception: small chart exports you choose to commit go in a figures/ folder
+!**/figures/*.png
+!**/figures/*.svg
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Data: raw API snapshots are regenerable; small processed snapshots are committed
+# ---------------------------------------------------------------------------
+projects/*/data/raw/*
+!projects/*/data/raw/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

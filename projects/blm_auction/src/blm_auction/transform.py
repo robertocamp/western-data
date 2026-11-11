@@ -51,6 +51,28 @@ def state_from_code(text: str | None) -> str | None:
     return m.group(1) if m else None
 
 
+# "Muskrat Basin (WY0027) HMA - HMA (WY)" -> hma "Muskrat Basin (WY0027)", area_type "HMA".
+# Most areas are HMAs; a few are Herd Areas (HA) or Wild Horse & Burro Territories (WHBT).
+_AREA_RE = re.compile(r"^\s*(?P<hma>.+?\([A-Z]{2}\d{4}\))\s+(?P<area_type>HMA|HA|WHBT)\b")
+
+BORN_AT_FACILITY = "Born at Facility"
+
+
+def hma_from_capture_area(text: str | None) -> tuple[str | None, str | None]:
+    """'Muskrat Basin (WY0027) HMA - HMA (WY)' -> ('Muskrat Basin (WY0027)', 'HMA')."""
+    m = _AREA_RE.match(text or "")
+    return (m.group("hma"), m.group("area_type")) if m else (None, None)
+
+
+def hma_group(hma: str | None, born_at_facility: bool | None) -> str | None:
+    """Analysis grouping: the HMA for range-captured horses, one shared tag for facility-born.
+
+    Facility-born horses still list their dam's capture area, which we keep in `hma`, but for
+    grouping they all count as BORN_AT_FACILITY.
+    """
+    return BORN_AT_FACILITY if born_at_facility else hma
+
+
 def _price(text: str | None) -> float | None:
     if not text:
         return None
@@ -64,6 +86,8 @@ def flatten(row: dict[str, Any], detail: dict[str, Any] | None, snapshot: str) -
     d = detail or {}
     captured = d.get("Captured")
     height = d.get("Height")
+    born_at_facility = (not captured) if captured is not None else None
+    hma, area_type = hma_from_capture_area(d.get("CaptureArea"))
     return {
         "snapshot_date": snapshot,
         "freezemark": row["Freezemark"],
@@ -75,10 +99,13 @@ def flatten(row: dict[str, Any], detail: dict[str, Any] | None, snapshot: str) -
         "height_in": hands_to_inches(height),
         "color": color_from_title(d.get("Title")),
         "training": d.get("Training"),
-        "born_at_facility": (not captured) if captured is not None else None,
+        "born_at_facility": born_at_facility,
         "birth_location": d.get("BirthLocation"),
         "birth_date": d.get("BirthDate"),
         "capture_area": d.get("CaptureArea"),
+        "hma": hma,
+        "area_type": area_type,
+        "hma_group": hma_group(hma, born_at_facility),
         "capture_date": d.get("CaptureDate"),
         "herd_origin": d.get("HerdOrigin"),
         "herd_state": state_from_code(d.get("HerdOrigin") or d.get("CaptureArea")),
@@ -113,7 +140,8 @@ def build_frame(snapshot_dir: Path) -> pd.DataFrame:
         df[c] = pd.to_datetime(df[c], errors="coerce", format="mixed")
     df["snapshot_date"] = pd.to_datetime(df["snapshot_date"])
     for c in ["sex", "species", "color", "training", "listing_type", "listing_status",
-              "disposition", "herd_state", "current_state", "current_location"]:  # fmt: skip
+              "disposition", "herd_state", "current_state", "current_location",
+              "hma", "area_type", "hma_group"]:  # fmt: skip
         df[c] = df[c].astype("category")
     return df
 

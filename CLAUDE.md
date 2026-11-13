@@ -19,6 +19,7 @@ uv run jupyter lab
 
 uv run blm-collect --details              # Project 1: snapshot Online Corral -> data/raw/<date>/ (~7 min)
 uv run blm-transform [--date YYYY-MM-DD]  # raw snapshot -> data/processed/horses_<date>.parquet
+uv run blm-share [--date YYYY-MM-DD]      # "Snapshot at a glance" card -> data/share/<date>/snapshot.{png,caption.txt,alt.txt}
 ```
 
 pytest uses `--import-mode=importlib` and `testpaths = ["packages", "projects"]`. Ruff: line length 100, rules E/F/I/UP/B/SIM; `docs`, `assets` and `videos` are excluded.
@@ -43,6 +44,7 @@ Pipeline: `filters.SearchFilter` (pydantic) → `client.CorralClient` → `colle
 - The site's JSON API is public but undocumented. `projects/blm_auction/API.md` documents it from observation, and `filters.py` mirrors the site's `getAnimalFilterJson()`. Multi-select fields are pipe-terminated ID lists (e.g. gender `"2|1|"`), and species, color and training use numeric option-set codes.
 - Search paging: the server ignores `$top` and returns 9 rows per page, so `iter_search` advances `$skip` by the number of rows actually returned until it reaches `total`.
 - `transform.flatten` merges each search row with its optional detail record. Color is parsed from the detail `Title`, state codes are parsed from HMA/facility codes such as `(CA0242)`, and `born_at_facility` is `not Captured`.
+- `share`: social media cards (1200×675 PNG + `<name>.caption.txt` + `<name>.alt.txt`) in `projects/blm_auction/data/share/<snapshot date>/` (gitignored). `blm-share` makes the snapshot card; `save_card(fig_or_dataframe, name=, title=, snapshot_date=, alt=, caption=)` makes one from any notebook cell. Usage is in the project README, "Sharing on social media".
 - Tests are fully offline. They use recorded fixtures in `tests/fixtures/` and `httpx.MockTransport`. Never add live calls to tests.
 
 ## Rules for the Online Corral

@@ -61,6 +61,9 @@ __pycache__/
 projects/*/data/raw/*
 !projects/*/data/raw/.gitkeep
 
+# Social media cards are regenerable with `uv run blm-share`
+projects/*/data/share/
+
 # OS / editor
 .DS_Store
 .idea/

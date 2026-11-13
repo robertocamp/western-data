@@ -8,6 +8,7 @@ dependencies = ["blm-common"]
 [project.scripts]
 blm-collect = "blm_auction.collect:main"
 blm-transform = "blm_auction.transform:main"
+blm-share = "blm_auction.share:main"
 
 [tool.uv.sources]
 blm-common = { workspace = true }

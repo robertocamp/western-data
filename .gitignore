@@ -2,7 +2,8 @@
 # Large local media & reference material (never committed)
 # ---------------------------------------------------------------------------
 assets/
-docs/
+docs/*
+!docs/runbook/
 videos/
 
 # Media anywhere in the repo, not only the folders above
@@ -59,6 +60,9 @@ __pycache__/
 # ---------------------------------------------------------------------------
 projects/*/data/raw/*
 !projects/*/data/raw/.gitkeep
+
+# Social media cards are regenerable with `uv run blm-share`
+projects/*/data/share/
 
 # OS / editor
 .DS_Store

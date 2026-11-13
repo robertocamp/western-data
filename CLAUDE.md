@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Python data analysis on the BLM (Bureau of Land Management), wild mustangs and the American West, organised as independent "projects". It is also used to research and choose a mustang to adopt and train. The top-level `README.ranch-horse.md` and `README.height-anlysis.md` notes, plus `docs/` (training PDFs and images), are reference material, not code.
+Python data analysis on the BLM (Bureau of Land Management), wild mustangs and the American West, organised as independent "projects". It is also used to research and choose a mustang to adopt and train. The top-level `README.ranch-horse.md` and `README.height-anlysis.md` notes, plus `docs/` (training PDFs and images), are reference material, not code. `docs/` is gitignored except `docs/runbook/`, the tracked Markdown horsemanship runbook (layout in `README.runbook-planning.md`; its PDF links point at the untracked `docs/western_horsemanship/` archive).
 
 ## Commands
 

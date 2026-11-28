@@ -12,7 +12,7 @@ from typing import Any
 
 import httpx
 
-DEFAULT_UA = "blm-mustang-research/0.1 (+personal data analysis; python-httpx)"
+DEFAULT_UA = "western-data-research/0.1 (+personal data analysis; python-httpx)"
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 
 

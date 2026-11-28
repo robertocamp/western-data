@@ -1,7 +1,7 @@
 [project]
-name = "blm-mustang"
+name = "western-data"
 version = "0.1.0"
-description = "Data analysis projects on the BLM, wild horses and the American West"
+description = "Data analysis and social-media data snippets on the BLM, wild horses and the American West"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []

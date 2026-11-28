@@ -2,8 +2,6 @@
 # Large local media & reference material (never committed)
 # ---------------------------------------------------------------------------
 assets/
-docs/*
-!docs/runbook/
 videos/
 
 # Media anywhere in the repo, not only the folders above

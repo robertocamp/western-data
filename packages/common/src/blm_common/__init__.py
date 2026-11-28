@@ -1,1 +1,1 @@
-"""Shared helpers for blm-mustang projects."""
+"""Shared helpers for western-data projects."""

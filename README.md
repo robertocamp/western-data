@@ -1,13 +1,21 @@
-# blm-mustang
+# western-data
 
-Data analysis project to investigate various topics around BLM (Bureau of Land Management), wild horses and the American West.
+Python data analysis on the BLM (Bureau of Land Management), wild horses and the American West,
+with small, shareable data snippets (charts and cards) for social media.
 
+The repo is organised as independent "projects", each with its own data source(s) and
+analysis/visualisation objectives, on one shared, open-source Python toolset.
 
-The repo will be based around "projects" , with each project having it's own data source(s) and analysis/visualisation objectives.
+This repo was split out of [blm-mustang](https://github.com/robertocamp/blm-mustang), which now
+covers only the mustang adoption and horsemanship side.
 
-The toolset used for the repo will be standard, open-source, best-in-class Python data analysis tools ; each project might require a different add-on tool, but we'll try to keep the base toolset uniform across projects.
+## Projects
 
+| Project | Source | Status |
+|---|---|---|
+| [blm_auction](projects/blm_auction/README.md) | BLM Wild Horse and Burro Online Corral | POC done, snapshots + share cards |
 
+Reference data: [reference/hma-codes.md](reference/hma-codes.md) (HMA/HA names and codes).
 
 ## repo layout
 
@@ -18,7 +26,7 @@ How do we layout the repo to support various "projects" each with it's own data 
 with its own data and dependencies, and all projects share one base toolset and one lockfile.
 
 ```
-blm-mustang/
+western-data/
 ├── pyproject.toml          # workspace root: members, shared dev tools (jupyter, ruff, pytest)
 ├── uv.lock                 # one lockfile for everything
 ├── packages/

@@ -6,14 +6,6 @@ with small, shareable data snippets (charts and cards) for social media.
 The repo is organised as independent "projects", each with its own data source(s) and
 analysis/visualisation objectives, on one shared, open-source Python toolset.
 
-This repo was split out of [blm-mustang](https://github.com/robertocamp/blm-mustang), which now
-covers only the mustang adoption and horsemanship side.
-
-## Projects
-
-| Project | Source | Status |
-|---|---|---|
-| [blm_auction](projects/blm_auction/README.md) | BLM Wild Horse and Burro Online Corral | POC done, snapshots + share cards |
 
 Reference data: [reference/hma-codes.md](reference/hma-codes.md) (HMA/HA names and codes).
 

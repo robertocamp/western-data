@@ -84,3 +84,13 @@ field on `POST /ctxapp/animals/search`. There is no *published* API, so it is do
 observation: **[projects/blm_auction/API.md](projects/blm_auction/API.md)**.
 
 Code, how to run it, and the analysis notebook: **[projects/blm_auction](projects/blm_auction/README.md)**.
+
+
+## Project 2: BLM wild horse & burro population estimates
+
+Every year BLM publishes population estimates (as of March 1) for each Herd Management Area (HMA)
+and Herd Area (HA) as a PDF. Project 2 turns that PDF into tidy tables. The 2026 report gives
+85,466 wild horses and burros on BLM land against a high AML of 25,592.
+
+Code, the column dictionary and the analysis notebook:
+**[projects/blm_wild_horse_data](projects/blm_wild_horse_data/README.md)**.

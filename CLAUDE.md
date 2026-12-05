@@ -20,6 +20,9 @@ uv run jupyter lab
 uv run blm-collect --details              # Project 1: snapshot Online Corral -> data/raw/<date>/ (~7 min)
 uv run blm-transform [--date YYYY-MM-DD]  # raw snapshot -> data/processed/horses_<date>.parquet
 uv run blm-share [--date YYYY-MM-DD]      # "Snapshot at a glance" card -> data/share/<date>/snapshot.{png,caption.txt,alt.txt}
+
+uv run blm-pop-fetch [--year 2026]        # Project 2: population-estimates PDF -> data/raw/<year>/ (gitignored)
+uv run blm-pop-extract [--year 2026]      # PDF -> data/processed/{hma,ha,state_summary}_<year>.parquet (validated)
 ```
 
 pytest uses `--import-mode=importlib` and `testpaths = ["packages", "projects"]`. Ruff: line length 100, rules E/F/I/UP/B/SIM; `docs`, `assets` and `videos` are excluded.
@@ -46,6 +49,14 @@ Pipeline: `filters.SearchFilter` (pydantic) → `client.CorralClient` → `colle
 - `transform.flatten` merges each search row with its optional detail record. Color is parsed from the detail `Title`, state codes are parsed from HMA/facility codes such as `(CA0242)`, and `born_at_facility` is `not Captured`.
 - `share`: social media cards (1200×675 PNG + `<name>.caption.txt` + `<name>.alt.txt`) in `projects/blm_auction/data/share/<snapshot date>/` (gitignored). `blm-share` makes the snapshot card; `save_card(fig_or_dataframe, name=, title=, snapshot_date=, alt=, caption=)` makes one from any notebook cell. Usage is in the project README, "Sharing on social media".
 - Tests are fully offline. They use recorded fixtures in `tests/fixtures/` and `httpx.MockTransport`. Never add live calls to tests.
+
+### Project 2: `projects/blm_wild_horse_data` (BLM population estimates)
+
+Source: BLM's yearly "Herd Area and Herd Management Area Statistics" PDF (estimates as of March 1). `sources.REPORTS` holds one `Report` per year: URL, as-of date, file name and `known_gaps`. Pipeline: `fetch` (PDF → `data/raw/<year>/`) → `parse` (pure functions over pdfplumber word boxes) → `extract` (Parquet + validation) → notebooks.
+
+- **Columns come from the header, not fixed positions.** The phrases on the bottom header line (`… AREA NAME  Herd Code …`) are the columns, widened by the labels above them. An HMA table has exactly 16 columns and an HA table 7, otherwise parsing raises. Values go to the column they overlap. Lines without a herd code (wrapped names, `Never`/`designated`) attach to the next row (else the previous one). Continuation pages reuse the previous page's columns.
+- **`extract.validate` must pass.** Parsed rows must equal every state's `TOTAL` rows, page 1, the national page and the HMA counts. When the PDF itself is inconsistent, record the exact gap in `Report.known_gaps`; never loosen the check.
+- **Tests are offline.** They run on word boxes recorded from the PDF (`tests/fixtures/words_p*.json`). `test_full_report` runs only when the gitignored PDF is on disk.
 
 ## Rules for the Online Corral
 

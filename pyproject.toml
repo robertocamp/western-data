@@ -15,11 +15,13 @@ members = ["packages/*", "projects/*"]
 [tool.uv.sources]
 blm-common = { workspace = true }
 blm-auction = { workspace = true }
+blm-wild-horse-data = { workspace = true }
 
 [dependency-groups]
 dev = [
     "blm-common",
     "blm-auction",
+    "blm-wild-horse-data",
     "jupyterlab>=4.2",
     "ipykernel>=6.29",
     "nbconvert>=7.16",

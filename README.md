@@ -53,6 +53,32 @@ uv run jupyter lab
 ```
 
 
+## Data formats
+
+Sources come in many formats. Every project reads its source into pandas and writes tidy
+Parquet to `data/processed/`.
+
+| Format | Status | Read with | Dependency lives in | Used by |
+|---|---|---|---|---|
+| JSON (APIs) | supported | `httpx` via `blm_common.http.PoliteClient`, stdlib `json`, `pandas.json_normalize` | `blm-common` | Project 1 (Online Corral API) |
+| PDF tables | supported | `pdfplumber` (word boxes). Optional: `pdftotext -layout` from poppler (`brew install poppler`) for eyeballing a layout | the project (`blm_wild_horse_data`) | Project 2 (population estimates) |
+| Parquet | supported (house output format) | `pandas` + `pyarrow` | `blm-common` | all projects (`data/processed/`) |
+| CSV / TSV | supported, nothing to add | `pandas.read_csv` | `blm-common` (pandas) | — |
+| Excel `.xlsx` | add when needed | `pandas.read_excel` + `openpyxl` | the project's `pyproject.toml` | — |
+| Excel `.xls` (legacy) | add when needed | `pandas.read_excel` + `xlrd` | the project | — |
+| HTML tables | add when needed | `pandas.read_html` + `lxml` | the project | — |
+| GIS (Shapefile, GeoJSON, GeoPackage) | add when needed | `geopandas` (+ `pyogrio`) | the project | — (e.g. HMA boundaries) |
+
+- **Adding a parser:** add it to the project that needs it with
+  `uv add --package <project> <lib>`. Move it to `blm-common` only once a second project needs it.
+- **Downloads** go through `PoliteClient` into the project's `data/raw/`, which is gitignored
+  (as are all `*.pdf`, `*.zip` and other archives). Each project has a fetch CLI that can
+  download them again.
+- **Tests stay offline.** They use small fixtures recorded from the source (JSON responses,
+  PDF word boxes) instead of committing the source file.
+- **Validate parsed documents** against the totals printed in them, where there are any, as
+  `blm-pop-extract` does.
+
 ## Project 1:  BLM horse auction
 
 
@@ -84,3 +110,13 @@ field on `POST /ctxapp/animals/search`. There is no *published* API, so it is do
 observation: **[projects/blm_auction/API.md](projects/blm_auction/API.md)**.
 
 Code, how to run it, and the analysis notebook: **[projects/blm_auction](projects/blm_auction/README.md)**.
+
+
+## Project 2: BLM wild horse & burro population estimates
+
+Every year BLM publishes population estimates (as of March 1) for each Herd Management Area (HMA)
+and Herd Area (HA) as a PDF. Project 2 turns that PDF into tidy tables. The 2026 report gives
+85,466 wild horses and burros on BLM land against a high AML of 25,592.
+
+Code, the column dictionary and the analysis notebook:
+**[projects/blm_wild_horse_data](projects/blm_wild_horse_data/README.md)**.

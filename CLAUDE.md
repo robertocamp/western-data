@@ -38,6 +38,15 @@ A **uv workspace** with one lockfile (`uv.lock`) and members `packages/*` and `p
   - `viz`: house chart style (`use_style()`), the `SERIES` palette and `SEQUENTIAL` colormap, and bar-label helpers.
 - `projects/<name>`: one package per project, with its own `pyproject.toml` (project-only deps go here, not in common), `src/`, `notebooks/`, `data/raw/` (gitignored), `data/processed/` (Parquet, committed) and `tests/`.
 
+**Data formats** (full table in the README, "Data formats"):
+- **In use today:**
+  - JSON, through `PoliteClient`;
+  - PDF tables, through `pdfplumber`, a dependency of `blm_wild_horse_data` only;
+  - CSV, through pandas, with nothing to install;
+  - Parquet, the output format for `data/processed/`.
+- **Not installed yet:** Excel (`openpyxl` / `xlrd`) and GIS (`geopandas`). Add them to the project that needs them (`uv add --package <project> <lib>`), not to `blm-common`.
+- **Raw sources** stay gitignored in `data/raw/`, and a fetch CLI downloads them again. Tests use small recorded fixtures, never the source file or a live call.
+
 **Adding a project:** copy `projects/blm_auction`, rename the package, then add it to `[tool.uv.sources]` and the `dev` dependency group in the root `pyproject.toml`, and run `uv sync`.
 
 ### Project 1: `projects/blm_auction` (BLM Online Corral)

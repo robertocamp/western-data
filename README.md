@@ -53,6 +53,32 @@ uv run jupyter lab
 ```
 
 
+## Data formats
+
+Sources come in many formats. Every project reads its source into pandas and writes tidy
+Parquet to `data/processed/`.
+
+| Format | Status | Read with | Dependency lives in | Used by |
+|---|---|---|---|---|
+| JSON (APIs) | supported | `httpx` via `blm_common.http.PoliteClient`, stdlib `json`, `pandas.json_normalize` | `blm-common` | Project 1 (Online Corral API) |
+| PDF tables | supported | `pdfplumber` (word boxes). Optional: `pdftotext -layout` from poppler (`brew install poppler`) for eyeballing a layout | the project (`blm_wild_horse_data`) | Project 2 (population estimates) |
+| Parquet | supported (house output format) | `pandas` + `pyarrow` | `blm-common` | all projects (`data/processed/`) |
+| CSV / TSV | supported, nothing to add | `pandas.read_csv` | `blm-common` (pandas) | — |
+| Excel `.xlsx` | add when needed | `pandas.read_excel` + `openpyxl` | the project's `pyproject.toml` | — |
+| Excel `.xls` (legacy) | add when needed | `pandas.read_excel` + `xlrd` | the project | — |
+| HTML tables | add when needed | `pandas.read_html` + `lxml` | the project | — |
+| GIS (Shapefile, GeoJSON, GeoPackage) | add when needed | `geopandas` (+ `pyogrio`) | the project | — (e.g. HMA boundaries) |
+
+- **Adding a parser:** add it to the project that needs it with
+  `uv add --package <project> <lib>`. Move it to `blm-common` only once a second project needs it.
+- **Downloads** go through `PoliteClient` into the project's `data/raw/`, which is gitignored
+  (as are all `*.pdf`, `*.zip` and other archives). Each project has a fetch CLI that can
+  download them again.
+- **Tests stay offline.** They use small fixtures recorded from the source (JSON responses,
+  PDF word boxes) instead of committing the source file.
+- **Validate parsed documents** against the totals printed in them, where there are any, as
+  `blm-pop-extract` does.
+
 ## Project 1:  BLM horse auction
 
 
